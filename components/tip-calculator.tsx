@@ -88,17 +88,12 @@ export function TipCalculator() {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid} className="gap-2">
               <FieldLabel htmlFor="bill-amount">Bill amount</FieldLabel>
-              <div className="relative">
-                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-muted-foreground">
-                  $
-                </span>
                 <Input
                   aria-describedby={
                     fieldState.error ? "bill-amount-error" : undefined
                   }
                   aria-invalid={fieldState.invalid}
                   autoComplete="off"
-                  className="pl-8"
                   id="bill-amount"
                   min="0.01"
                   name={field.name}
@@ -117,7 +112,6 @@ export function TipCalculator() {
                   type="number"
                   value={field.value ?? ""}
                 />
-              </div>
               <FieldError errors={[fieldState.error]} id="bill-amount-error" />
             </Field>
           )}
