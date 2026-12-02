@@ -1,21 +1,20 @@
-# Next.js template
+# Tip calculator
 
-This is a Next.js template with shadcn/ui.
+An interactive tip calculator built with Next.js, React Hook Form, Zod, and shadcn/ui.
 
-## Adding components
+Enter a bill amount, select a service quality, and optionally round the tip up to the next whole dollar. Select **Calculate** to see the tip and total; **Reset** clears the form and results.
 
-To add components to your app, run the following command:
+## Development
 
-```bash
-npx shadcn@latest add button
+```sh
+npm install
+npm run dev
 ```
 
-This will place the ui components in the `components` directory.
+## Validation
 
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```sh
+npm test
+npm run typecheck
+npm run lint
 ```
