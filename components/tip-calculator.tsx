@@ -7,6 +7,7 @@ import { z } from "zod"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import { Card } from "@/components/ui/card"
 import {
   Field,
   FieldError,
@@ -24,7 +25,6 @@ const serviceQualitySchema = z.enum(["excellent", "good", "okay"], {
 const tipFormSchema = z.object({
   billAmount: z
     .number({ error: "Enter a valid bill amount." })
-    .finite("Enter a valid bill amount.")
     .positive("Bill amount must be greater than zero."),
   serviceQuality: serviceQualitySchema,
   roundUp: z.boolean(),
@@ -91,7 +91,7 @@ export function TipCalculator() {
   }
 
   return (
-    <article className="mx-auto w-full max-w-2xl rounded-3xl border bg-card p-6 shadow-xl shadow-foreground/5 sm:p-10">
+    <Card className="mx-auto w-full max-w-2xl gap-0 rounded-3xl border bg-card p-6 shadow-xl shadow-foreground/5 sm:p-10">
       <header className="space-y-3">
         <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
           A little extra appreciation
@@ -173,7 +173,7 @@ export function TipCalculator() {
                 >
                   {serviceOptions.map((option) => (
                     <FieldLabel
-                      className="flex w-full cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/60 has-[[data-checked]]:border-primary has-[[data-checked]]:bg-primary/5"
+                      className="flex w-full cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/60 has-data-checked:border-primary has-data-checked:bg-primary/5"
                       htmlFor={`service-${option.value}`}
                       key={option.value}
                     >
@@ -204,7 +204,7 @@ export function TipCalculator() {
           control={control}
           name="roundUp"
           render={({ field }) => (
-            <Field className="items-start rounded-xl bg-muted/50 p-4">
+            <Field className="items-start rounded-xl bg-muted/50 p-4" orientation="horizontal">
               <Checkbox
                 checked={field.value}
                 id="round-up"
@@ -256,6 +256,6 @@ export function TipCalculator() {
           </div>
         </section>
       )}
-    </article>
+    </Card>
   )
 }
