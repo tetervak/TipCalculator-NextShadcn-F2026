@@ -10,13 +10,16 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Card } from "@/components/ui/card"
 import {
   Field,
+  FieldContent,
   FieldError,
   FieldLabel,
   FieldLegend,
   FieldSet,
+  FieldTitle,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { FieldDescription } from "@/components/ui/field"
 
 const serviceQualitySchema = z.enum(["excellent", "good", "okay"], {
   error: "Choose a service quality.",
@@ -134,7 +137,9 @@ export function TipCalculator() {
                   onChange={(event) => {
                     const value = event.currentTarget.value
                     field.onChange(
-                      value === "" ? undefined : event.currentTarget.valueAsNumber
+                      value === ""
+                        ? undefined
+                        : event.currentTarget.valueAsNumber
                     )
                   }}
                   placeholder="0.00"
@@ -204,22 +209,22 @@ export function TipCalculator() {
           control={control}
           name="roundUp"
           render={({ field }) => (
-            <Field className="items-start rounded-xl bg-muted/50 p-4" orientation="horizontal">
-              <Checkbox
-                checked={field.value}
-                id="round-up"
-                onBlur={field.onBlur}
-                onCheckedChange={field.onChange}
-              />
-              <div className="space-y-1">
-                <FieldLabel className="cursor-pointer" htmlFor="round-up">
-                  Round up tip
-                </FieldLabel>
-                <p className="text-sm text-muted-foreground">
-                  Round the tip up to the next whole dollar.
-                </p>
-              </div>
-            </Field>
+            <FieldLabel>
+              <Field orientation="horizontal">
+                <Checkbox
+                  checked={field.value}
+                  id="round-up"
+                  onBlur={field.onBlur}
+                  onCheckedChange={field.onChange}
+                />
+                <FieldContent>
+                  <FieldTitle>Round up tip</FieldTitle>
+                  <FieldDescription>
+                    Round the tip up to the next whole dollar.
+                  </FieldDescription>
+                </FieldContent>
+              </Field>
+            </FieldLabel>
           )}
         />
 
@@ -244,7 +249,10 @@ export function TipCalculator() {
           aria-labelledby="calculation-results"
           className="mt-8 rounded-2xl bg-primary p-6 text-primary-foreground sm:p-7"
         >
-          <h2 className="text-sm font-medium text-primary-foreground/75" id="calculation-results">
+          <h2
+            className="text-sm font-medium text-primary-foreground/75"
+            id="calculation-results"
+          >
             Your total
           </h2>
           <p className="mt-1 text-4xl font-semibold tracking-tight">
