@@ -155,7 +155,7 @@ export function TipCalculator() {
         />
 
         <FieldSet className="gap-3">
-          <FieldLegend className="mb-0" id="service-quality-label">
+          <FieldLegend className="mb-2" id="service-quality-label">
             How was the service?
           </FieldLegend>
           <Controller
@@ -178,21 +178,23 @@ export function TipCalculator() {
                 >
                   {serviceOptions.map((option) => (
                     <FieldLabel
-                      className="flex w-full cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/60 has-data-checked:border-primary has-data-checked:bg-primary/5"
+                      className="flex w-full items-center"
                       htmlFor={`service-${option.value}`}
                       key={option.value}
                     >
-                      <RadioGroupItem
-                        aria-label={`${option.label} ${option.percentage}%`}
-                        id={`service-${option.value}`}
-                        value={option.value}
-                      />
-                      <span className="flex flex-1 items-center justify-between gap-2">
-                        <span className="font-medium">{option.label}</span>
-                        <span className="text-sm text-muted-foreground">
-                          {option.percentage}%
-                        </span>
-                      </span>
+                      <Field orientation="horizontal">
+                        <RadioGroupItem
+                          aria-label={`${option.label} ${option.percentage}%`}
+                          id={`service-${option.value}`}
+                          value={option.value}
+                        />
+                        <FieldContent>
+                          <FieldTitle>{option.label}</FieldTitle>
+                          <FieldDescription>
+                            Tip: {option.percentage}%
+                          </FieldDescription>
+                        </FieldContent>
+                      </Field>
                     </FieldLabel>
                   ))}
                 </RadioGroup>
