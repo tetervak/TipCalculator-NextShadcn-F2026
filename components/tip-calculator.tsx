@@ -6,7 +6,7 @@ import { z } from "zod"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Card } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Field,
   FieldContent,
@@ -68,20 +68,15 @@ export function TipCalculator() {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-2xl gap-0 rounded-3xl border bg-card p-6 shadow-xl shadow-foreground/5 sm:p-10">
-      <header className="space-y-3">
-        <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
-          A little extra appreciation
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Tip calculator
-        </h1>
-        <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+    <Card className="mx-auto w-full max-w-2xl gap-0 rounded-3xl border p-6 shadow-xl  sm:p-10">
+      <CardHeader>
+        <CardTitle>Tip Calculator</CardTitle>
+        <CardDescription>
           Enter your bill, choose how the service felt, and we&apos;ll take care
           of the math.
-        </p>
-      </header>
-
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
       <form
         className="mt-8 space-y-7"
         noValidate
@@ -221,6 +216,7 @@ export function TipCalculator() {
       </form>
 
       {result && <CalculationResultDisplay result={result} />}
+      </CardContent>
     </Card>
   )
 }
