@@ -2,7 +2,11 @@ import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
-import { currencyFormatter, TipCalculator } from "@/components/tip-calculator"
+import {
+  CalculationResultDisplay,
+  currencyFormatter,
+} from "@/components/calculation-result"
+import { TipCalculator } from "@/components/tip-calculator"
 
 describe("TipCalculator", () => {
   it("uses Canadian English and Canadian dollars for currency formatting", () => {
@@ -11,6 +15,25 @@ describe("TipCalculator", () => {
       currency: "CAD",
     })
   })
+
+  it("displays and updates a calculation result", () => {
+    const { rerender } = render(
+      <CalculationResultDisplay result={{ tip: 15, total: 115 }} />
+    )
+
+    const results = screen.getByRole("region", { name: "Your total" })
+    expect(results).toHaveAttribute("aria-live", "polite")
+    expect(screen.getByText("$115.00")).toBeInTheDocument()
+    expect(screen.getByText("$15.00")).toBeInTheDocument()
+
+    rerender(<CalculationResultDisplay result={{ tip: 30, total: 230 }} />)
+
+    expect(screen.getByText("$230.00")).toBeInTheDocument()
+    expect(screen.getByText("$30.00")).toBeInTheDocument()
+    expect(screen.queryByText("$115.00")).not.toBeInTheDocument()
+    expect(screen.queryByText("$15.00")).not.toBeInTheDocument()
+  })
+
   it("requires a positive bill amount and a service selection", async () => {
     const user = userEvent.setup()
 

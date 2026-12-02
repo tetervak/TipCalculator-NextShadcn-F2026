@@ -1,7 +1,6 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -20,6 +19,8 @@ import {
 import { Input } from "@/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { FieldDescription } from "@/components/ui/field"
+import { CalculationResultDisplay } from "@/components/calculation-result"
+import { useTipCalculator } from "@/hooks/use-tip-calculator"
 
 const serviceQualitySchema = z.enum(["excellent", "good", "okay"], {
   error: "Choose a service quality.",
@@ -46,29 +47,8 @@ const serviceOptions: {
   { value: "okay", label: "Okay", percentage: 10 },
 ]
 
-const percentageByQuality: Record<ServiceQuality, number> = {
-  excellent: 0.2,
-  good: 0.15,
-  okay: 0.1,
-}
-
-export const currencyFormatter = new Intl.NumberFormat("en-CA", {
-  style: "currency",
-  currency: "CAD",
-})
-
-function roundToCents(value: number) {
-  return Math.round((value + Number.EPSILON) * 100) / 100
-}
-
-function formatCurrency(value: number) {
-  return currencyFormatter.format(value)
-}
-
 export function TipCalculator() {
-  const [result, setResult] = useState<{ tip: number; total: number } | null>(
-    null
-  )
+  const { calculate, clearResult, result } = useTipCalculator()
   const {
     control,
     handleSubmit,
@@ -76,21 +56,15 @@ export function TipCalculator() {
   } = useForm<TipFormValues>({
     resolver: zodResolver(tipFormSchema),
     defaultValues: {
+      billAmount: undefined,
+      serviceQuality: undefined,
       roundUp: false,
     },
   })
 
-  function calculate(values: TipFormValues) {
-    const rawTip =
-      values.billAmount * percentageByQuality[values.serviceQuality]
-    const tip = values.roundUp ? Math.ceil(rawTip) : roundToCents(rawTip)
-
-    setResult({ tip, total: roundToCents(values.billAmount + tip) })
-  }
-
   function resetCalculator() {
     reset()
-    setResult(null)
+    clearResult()
   }
 
   return (
@@ -111,7 +85,7 @@ export function TipCalculator() {
       <form
         className="mt-8 space-y-7"
         noValidate
-        onSubmit={handleSubmit(calculate, () => setResult(null))}
+        onSubmit={handleSubmit(calculate, clearResult)}
       >
         <Controller
           control={control}
@@ -214,6 +188,7 @@ export function TipCalculator() {
             <FieldLabel>
               <Field orientation="horizontal">
                 <Checkbox
+                  aria-label="Round up tip"
                   checked={field.value}
                   id="round-up"
                   onBlur={field.onBlur}
@@ -245,27 +220,7 @@ export function TipCalculator() {
         </div>
       </form>
 
-      {result && (
-        <section
-          aria-live="polite"
-          aria-labelledby="calculation-results"
-          className="mt-8 rounded-2xl bg-primary p-6 text-primary-foreground sm:p-7"
-        >
-          <h2
-            className="text-sm font-medium text-primary-foreground/75"
-            id="calculation-results"
-          >
-            Your total
-          </h2>
-          <p className="mt-1 text-4xl font-semibold tracking-tight">
-            {formatCurrency(result.total)}
-          </p>
-          <div className="mt-6 flex items-center justify-between border-t border-primary-foreground/20 pt-4 text-sm">
-            <span className="text-primary-foreground/75">Tip amount</span>
-            <span className="font-semibold">{formatCurrency(result.tip)}</span>
-          </div>
-        </section>
-      )}
+      {result && <CalculationResultDisplay result={result} />}
     </Card>
   )
 }
