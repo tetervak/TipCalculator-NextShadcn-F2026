@@ -29,7 +29,11 @@ const serviceQualitySchema = z.enum(["excellent", "good", "okay"], {
 const tipFormSchema = z.object({
   billAmount: z
     .number({ error: "Enter a valid bill amount." })
-    .positive("Bill amount must be greater than zero."),
+    .positive("Bill amount must be greater than zero.")
+    .refine(
+      (val) => Number.isInteger(Math.round(val * 10000) / 100),
+      "Fractional cents are not allowed"
+    ),
   serviceQuality: serviceQualitySchema,
   roundUp: z.boolean(),
 })
